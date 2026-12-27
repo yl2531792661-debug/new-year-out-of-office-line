@@ -1,2 +1,4 @@
+# local run output and Python caches stay out of the entry
 out/
 __pycache__/
+*.pyc
