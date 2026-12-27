@@ -17,6 +17,7 @@ ENTRY = "Out of office for New Year's Day: new year, new me, same inbox — the 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 200, "entry must be 1 to 200 characters"
     assert ENTRY.strip(), "entry must not be only white space"
+    assert "new me has declined" in ENTRY and "same inbox" in ENTRY, "reply must keep the declined new me and the same inbox"
     assert "\n" not in ENTRY, "entry must be one line"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -28,4 +29,5 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# Revision: entry re-read once for timing; the last beat stays.
+# Final note: new year, new me, same inbox - and the new me has
+# formally declined the calendar invite to open it.
